@@ -1,4 +1,5 @@
-Welcome to the FaceBot wiki! FaceBot is a Java framework aimed to simplify the creation of event-driven bots on Facebook's Messenger Platform. 
+Welcome to the FaceBot wiki! 
+FaceBot is a Java framework aimed to simplify the creation of event-driven bots on Facebook's Messenger Platform. 
 
 <h3><b>Overview</b></h3>
 
@@ -8,7 +9,7 @@ FaceBot is a framework designed to achieve the followings goals in mind:
 * flexibility
 * support for all the application life cycle
 
-The architecture of FaceBot is based on two main components: the Event and the AutoReply. 
+The architecture of FaceBot is based on ActionFrames, which represent the base building block of the bot behavior. An ActionFrame is made by two main components: the Event and the AutoReply. 
 
 An Event is a callback from Facebook's Messenger API. You can register from different callbacks during the setup of your Facebook application. You can find the full callback list [here](https://developers.facebook.com/docs/messenger-platform/webhook-reference#setup).
 
@@ -22,6 +23,7 @@ The framework offers different instruments:
 
 <h3><b>Index of Contents</b></h3>
 
-* Event and AutoReply
+* [ActionFrames, Events and AutoReplies](https://github.com/Aurasphere/facebot/wiki/ActionFrames,-Events-and-AutoReplies)
 * ReplyFactory
-* FaceBotValidator and FaceBotMockMediator
+* [Unit testing](https://github.com/Aurasphere/facebot/wiki/Unit-Testing)
+* [Thread Settings](https://github.com/Aurasphere/facebot/wiki/Thread-Settings)
