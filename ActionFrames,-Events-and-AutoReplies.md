@@ -1,12 +1,12 @@
-The FaceBot framework architecture is based on ActionFrames. An `ActionFrame` is a made up by an Event (Facebook's Messenger Platform callbacks) and and an AutoReply (developer-defined replies to that event).
+The FB-BotMill framework architecture is based on ActionFrames. An `ActionFrame` is a made up by an Event (Facebook's Messenger Platform callbacks) and and an AutoReply (developer-defined replies to that event).
 
-Basically, an Event tells <i>when</i> the FaceBot should reply, an AutoReply tells <i>how</i> the FaceBot should reply and the ActionFrame wraps all this together, adding the possibility of implementing extra logic before and after the reply is sent.
+Basically, an Event tells <i>when</i> the FaceBot should reply, an AutoReply tells <i>how</i> the FB-BotMill should reply and the ActionFrame wraps all this together, adding the possibility of implementing extra logic before and after the reply is sent.
 
 <h3><b>Event</b></h3>
 
-An Event defines wheter the FaceBot should reply to an incoming callback or not. Each Event implements the `FaceBotEvent` interface. This interface is defined as follow:
+An Event defines wheter the FB-BotMill should reply to an incoming callback or not. Each Event implements the `FaceBotEvent` interface. This interface is defined as follow:
 
-    public interface FaceBotEvent {
+    public interface FBBotMillEvent {
 
 	/**
 	 * A method which evaluates whether the event is verified or not.
