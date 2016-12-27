@@ -1,1 +1,1 @@
- FaceBot - Copyright (c) 2016 Donato Rimenti
+ FB-BotMill - Copyright (c) 2016 Donato Rimenti, Alvin Reyes
