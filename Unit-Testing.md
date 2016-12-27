@@ -1,4 +1,4 @@
-FaceBot offers a powerful framework for testing your bot without even deploying it. In order to do that, you can use the `FaceBotMockMediator` class. Here's an example using jUnit:
+FB-BotMill offers a powerful framework for testing your bot without even deploying it. In order to do that, you can use the `FaceBotMockMediator` class. Here's an example using jUnit:
 
     @Test
     public void test(){
