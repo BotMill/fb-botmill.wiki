@@ -1,29 +1,62 @@
-Welcome to the FB-BotMill wiki! 
-FB-BotMill is a Java framework aimed to simplify the creation of event-driven bots on Facebook's Messenger Platform. 
+# FB-BotMill - Tools to Mill Facebook Bots
+FB-BotMill is designed to ease the process of developing, designing and running bots that exist inside Facebook. 
 
-<h3><b>Overview</b></h3>
+It provides a semantic Java API that can be imported on your Java EE Project to send and receive messages from Facebook so that developers can focus on developing the actual application instead of dealing with Facebook API endpoints.
 
-FB-BotMill is a framework designed to achieve the followings goals in mind:
+**<h3>Getting Started</h3>**
+The FB-BotMill can be imported as a dependency via Maven.
 
-* ease-of-use
-* flexibility
-* support for all the application life cycle
+	<dependency>
+	  <groupId>co.aurasphere.botmill</groupId>
+	  <artifactId>fb-botmill</artifactId>
+	  <version>1.0.0</version>
+	</dependency>
 
-The architecture of FB-BotMill is based on ActionFrames, which represent the base building block of the bot behavior. An ActionFrame is made by two main components: the Event and the AutoReply. 
+Once you've imported the API. You need to register the FbBotMillServlet. To do that, create a Servlet project in your IDE and add this to your web.xml:
 
-An Event is a callback from Facebook's Messenger API. You can register from different callbacks during the setup of your Facebook application. You can find the full callback list [here](https://developers.facebook.com/docs/messenger-platform/webhook-reference#setup).
+     <servlet>
+		  <servlet-name>myFbBot</servlet-name>
+		  <servlet-class>co.aurasphere.botmill.fb.FbBotMillServlet</servlet-class>
+		  <init-param>
+			  <param-name>bot-definition-class</param-name>
+			  <param-value>com.mypackage.MyFbBotDefinitionClass</param-value>
+		  </init-param>
+		  <load-on-startup>0</load-on-startup>
+	  </servlet>
+	  <servlet-mapping>
+		  <servlet-name>myFbBot</servlet-name>
+		  <url-pattern>/myFbBot</url-pattern>
+	  </servlet-mapping>
 
-An AutoReply is the reply that a FB-BotMill generates in response of an event. The AutoReply will be associated to a specific event you define and it will send a reply to the user as soon as the event triggers. When creating an AutoReply you will only need to define the response that should be sent back to the user. The framework will take care of the data conversion and communication to Facebook.
+This will register a servlet named myFbBot to the path /myFbBot. The bot-definition-class parameters is a class that implements the FbBotDefinition interface or extends the AbstractFbBot class.
 
-The framework offers different instruments:
+**<h3>Creating a behaviour class</h3>**
+To complete your first bot, all you have to do is write the definition class. This class will describe your bot behavior. Here's an example:
 
-* ReplyFactory, a powerful DSL-like tool that allows the creation of message, action or even template answers with a little knowledge of the Facebook data model.
-* FaceBotValidator, a tool that allows you to check the validity of the reply you built before sending it to Facebook.
-* FaceBotMockMediator, a class which contains methods to test your bot offline. Combined with the FaceBotValidator, it makes a nice instrument for automatic testing of complex bots.
+	public class MyBotBehaviour extends AbstractFbBot {
+		public void defineBehavior() {
+			addActionFrame(new MessageEvent("text message"), new MessageAutoReply("simple text message"));
+		
+		}
+	}
 
-<h3><b>Index of Contents</b></h3>
+The example above will basically create an event that will catch a response with text = "text message". A Reply object is then called to respond to this text message.
 
-* [ActionFrames, Events and AutoReplies](https://github.com/Aurasphere/facebot/wiki/ActionFrames,-Events-and-AutoReplies)
-* ReplyFactory
-* [Unit testing](https://github.com/Aurasphere/facebot/wiki/Unit-Testing)
-* [Thread Settings](https://github.com/Aurasphere/facebot/wiki/Thread-Settings)
+There are several types of events and reply that can be used.
+
+**<h3>Examples</h3>**
+
+# Developing with FB-BotMill
+
+Table of Contents
+* [Sending Messages](#sending-messages)
+* [Receiving Messages](#receiving-messages)
+* [Advance Topics](#advance-topics)
+
+**<h3>Sending Messages</h3>**
+**<h3>Receiving Messages</h3>**
+**<h3>Advance Topics</h3>**
+
+For more information on other callbacks, framework features or how to create a different kind of reply, check out the official wiki.
+
+<sub>Copyright (c) 2017 Donato Rimenti, Alvin Reyes</sub>
