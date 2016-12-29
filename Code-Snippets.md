@@ -1,3 +1,5 @@
+Library of awesome code snippets to help you create the perfect response of your Facebook bot.
+
 # Events
 **<h3>Message Event</h3>**
 
