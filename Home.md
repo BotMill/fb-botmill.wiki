@@ -13,7 +13,7 @@ We will come back to this page after creating our callback handler app.
 
 Then we create our own Facebook page (this is the Facebook page where you want to install the Chatbot).  
 
-**<h3>Your first Java ChatBot App</h3>**
+**<h3>Your first Facebook ChatBot App</h3>**
 1) Create a Java Web Application and name it MyFirstBotApp. This will be the application that will handle all the callback post sent by facebook whenever user enters a text.  
 
 2) Create your first behaviour class, create a class named: MyFirstFbotMillAppBehaviour and extend AbstractBehaviour. Extending this abstract class will required your concrete class to implement a single method called defineBehaviour(). This is where we will put all our Event and Response Handlers of our Bot App.  
