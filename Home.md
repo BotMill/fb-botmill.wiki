@@ -1,15 +1,43 @@
 # Developing Facebook Bots with FB-BotMill 
 
-* [Environment Setup](#setup)
+* [Environment Setup](#environment-setup)
+* [Your first Java ChatBot App](#your-first-java-chatbot-app)
 * [Sending Messages](#sending-messages)
 * [Receiving Messages](#receiving-messages)
 * [Examples](#example)
 
 **<h3>Environment Setup</h3>**
-First, we need to create the configuration we need in Facebook. Log on to your Facebook account and go to [https://developers.facebook.com/](https://developers.facebook.com/). Search for a link to make a new App.  
+First, we need to create the configuration we need in Facebook. Log on to your Facebook account and go to [https://developers.facebook.com/](https://developers.facebook.com/). Search for a link to make a new App. 
+
+We will come back to this page after creating our callback handler app.
+
+Then we create our own Facebook page (this is the Facebook page where you want to install the Chatbot).  
+
+**<h3>Your first Java ChatBot App</h3>**
+1) Create a Java Web Application and name it MyFirstBotApp. This will be the application that will handle all the callback post sent by facebook whenever user enters a text.  
+
+2) Create your first behaviour class, create a class named: MyFirstFbotMillAppBehaviour and extend AbstractBehaviour. Extending this abstract class will required your concrete class to implement a single method called defineBehaviour(). This is where we will put all our Event and Response Handlers of our Bot App.  
+
+3) Create your first Event handler and Reply. Paste the code below:  
+
+    public void defineBehavior() {
+     	// Setting my tokens from Facebook (page token and validation token for webhook).
+        FbBotMillContext.java.getInstance().setup("myFacebookPageToken", "myFacebookWebhookValidationToken");
+
+     	// Defining a bot which will reply with "Hello World!" as soon as I write "Hi"
+	addActionFrame(new MessageEvent("Hi"),new MessageAutoReply("Hello World!"));
+      }
+
+4) Replace the myFacebookPageToken with your API Token and myFacebookWebhookValidationToken with the Verification Token.  
+
+5) Deploy your app. The fastest way to do this is to just deploy it via Heroku. Heroku is an infrastructure service that you can use to launch different JVM Container (or Dynos) to run your JavaEE compliant service. Not only it provides an easy way to deploy your app, it also automatically uses SSL on it's free personal application domain.  
+
+6) Go back to your Facebook App Page and past the CallBack URL.  
+ 
+7) Subscribe your Webhook to your Facebook Page and you're done. Test it out!
 
 **<h3>Sending Messages</h3>**
-The core of our framework plays around using builder patterns. When sending a message, it is important to keep in mind that whenever we receive a response from the user, we need to build a response object for it.
+Now that you're all set up, let's play around with your bot! The core of our framework plays around using builder patterns. When sending a message, it is important to keep in mind that whenever we receive a response from the user, we need to build a response object for it.
 
 Here is an example of how you can create a text message response given a user input.
 
