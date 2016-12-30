@@ -18,6 +18,10 @@ Library of awesome code snippets to help you create the perfect response of your
 			}
 		}
 	});
+
+**<h3>Location Event</h3>**
+**<h3>AnyEvent</h3>**
+
 	
 # Template
     
