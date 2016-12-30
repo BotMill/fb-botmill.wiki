@@ -83,7 +83,7 @@ For more information on other callbacks, framework features or how to create a d
 
 # Contribution
 
-[Contribution Guide](https://github.com/BotMill/fb-botmill/blob/master/CONTRIBUTING.md)
+[Contribution Guide](https://github.com/BotMill/fb-botmill/wiki/Contribution-Guide)
 
 # Examples
 
