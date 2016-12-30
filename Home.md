@@ -4,7 +4,7 @@
 * [Your first Java ChatBot App](#your-first-java-chatbot-app)
 * [Sending Messages](#sending-messages)
 * [Receiving Messages](#receiving-messages)
-* [Examples](#example)
+* [Examples](#examples)
 
 **<h3>Environment Setup</h3>**
 First, we need to create the configuration we need in Facebook. Log on to your Facebook account and go to [https://developers.facebook.com/](https://developers.facebook.com/). Search for a link to make a new App. 
@@ -115,7 +115,9 @@ For more information on other callbacks, framework features or how to create a d
 
 # Examples
 
-* [TechnoWebhub Software Development](https://www.facebook.com/twebhub/?fref=ts)
-* [Trivia.Bot](https://www.facebook.com/TriviaBot-338552286519777/)
+* [TechnoWebhub Software Development](https://technowebhub.com/fb_thub.html)
+* [Trivia.Bot](https://technowebhub.com/trivia_bot.html)
+
+
 
 <sub>Copyright (c) 2017 Donato Rimenti, Alvin Reyes</sub>
