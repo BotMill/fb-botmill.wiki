@@ -1,5 +1,9 @@
 Library of awesome code snippets to help you create the perfect response of your Facebook bot.
 
+# Setting up the Instance
+
+    FBotContext.getInstance().setup(pageAccessToken, verifyCode);
+
 # Events
 **<h3>Message Event</h3>**
 
@@ -20,6 +24,19 @@ Library of awesome code snippets to help you create the perfect response of your
 	});
 
 **<h3>Location Event</h3>**
+
+    addActionFrame(new LocationEvent(), new AutoReply() {
+        @Override
+        public FbBotMillResponse createResponse(MessageEnvelope envelope) {
+            Location loc = new Location(); // custom Location object
+            loc.setLatitude(((QuickReplyLocationPayload)envelope.getMessage().getAttachments().get(0).getPayload()).getCoordinates().getLatitude());
+            loc.setLongitude(((QuickReplyLocationPayload)envelope.getMessage().getAttachments().get(0).getPayload()).getCoordinates().getLongitude());
+				
+            return ReplyFactory.addTextMessageOnly("Your Location " + loc.getLatitude() + " and " + loc.getLongitude()).build(envelope);
+        }
+    });
+
+
 **<h3>AnyEvent</h3>**
 
 	
@@ -182,7 +199,23 @@ Library of awesome code snippets to help you create the perfect response of your
 
 # Quick Reply
 **<h3>Replies</h3>**
+
+    addActionFrame(new PostbackPatternEvent("search_menu"), new AutoReply() {
+        @Override
+        public FbBotMillResponse createResponse(MessageEnvelope envelope) {
+            return ReplyFactory.addTextMessageOnly("Choose one").addQuickReply("Search", "keysearch").addQuickReply("Categories", "loadcateg").build(envelope);
+        }
+    });
+
 **<h3>Location</h3>**
+
+    addActionFrame(new PostbackPatternEvent("search_menu"), new AutoReply() {
+        @Override
+        public FbBotMillResponse createResponse(MessageEnvelope envelope) {
+            return ReplyFactory.addTextMessageOnly("Share your location:").addQuickLocationReply("Send location").build(envelope);
+        }
+    });
+
 # Sender Action
 
 	//	TypingAction.TYPING_ON OR TYPING_OFF, OR MARK_SEEN
@@ -205,18 +238,54 @@ Library of awesome code snippets to help you create the perfect response of your
 # Web View
 # Thread Settings
 **<h3>Account Linking Url</h3>**
+
+    addActionFrame(new PostbackEvent("start"), new AutoReply() {
+        @Override
+        public FBotResponse createResponse(MessageEnvelope envelope) {
+            return ReplyFactory.addGenericTemplate().addElement("Logon to BBank")
+                    .setImage("http://www.free-icons-download.net/images/bank-logo-icon-70261.png")
+                    .addLoginButton("https://www.technowebhub.com/login.php")
+                    .endElement().build(envelope);
+        }
+    });
+
+
 **<h3>Domain Whitelisting</h3>**
+
+    List<String> whitelist = new ArrayList<String>();
+    whitelist.add("https://www.technowebhub.com/");
+    FbBotMillThreadSettingsConfiguration.setWhiteListDomains(whitelist);
+
+    OR
+
+    FBotThreadSettingsConfiguration.addWhiteListDomain("https://www.technowebhub.com/login.php");
+
 **<h3>Get Started Button</h3>**
+
+    FBotThreadSettingsConfiguration.setGetStartedButton("Hello");
+
 **<h3>Greeting Text</h3>**
+
+    FBotThreadSettingsConfiguration.setGreetingMessage("Just little me giving you your daily dose of Knowledge!");
+
 **<h3>Payment Settings</h3>**
+
+TBD
+
 **<h3>Persistent Menu</h3>**
+
+    List<Button> buttons = new ArrayList<Button>();
+    buttons.add(ButtonFactory.createPostbackButton("Random Trivia", "randomtriv"));
+    buttons.add(ButtonFactory.createPostbackButton("My Score", "my_score"));
+    buttons.add(ButtonFactory.createPostbackButton("Trivia Quiz!", "quiz_start"));
+    FBotThreadSettingsConfiguration.setPersistentMenu(buttons);
 
 # User Profile Retrieval
 
     addActionFrame(new MessageEvent("getprofile"), new AutoReply() {
         @Override
-	public FBotResponse createResponse(MessageEnvelope envelope) {
-	    FacebookUserProfile userProfile = getUserProfile(envelope.getSender().getId());
-	    return ReplyFactory.addTextMessageOnly("Hi " + userProfile.getFirstName()).build(envelope);
-	}
+        public FBotResponse createResponse(MessageEnvelope envelope) {
+            FacebookUserProfile userProfile = getUserProfile(envelope.getSender().getId());
+            return ReplyFactory.addTextMessageOnly("Hi " + userProfile.getFirstName()).build(envelope);
+        }
     });
