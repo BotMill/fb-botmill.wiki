@@ -45,8 +45,10 @@ Here is an example of how you can create a text message response given a user in
 		String greetingMessage = "Hey There! ";
 		return ReplyFactory.addTextMessageOnly(greetingMessage).build(envelope);
 	}
-					
-Aside from sending a simple text, you can also respond differently.
+
+
+				
+Aside from sending a simple text, you can also respond differently, let say a generic template!
 
 	public FbBotMillResponse createResponse(MessageEnvelope envelope) {
 		return ReplyFactory.addGenericTemplate().addElement("Welcome to TechnoWebHub")
@@ -57,7 +59,9 @@ Aside from sending a simple text, you can also respond differently.
 			.setSubtitle("Systems Development Company, How would like to check our services?")
 			.endElement().build(envelope);
 	}
-	
+
+<img src="https://dl.dropboxusercontent.com/u/1737239/botmill/hi_textjpg.jpg" height="585" width="340" />&nbsp;
+
 Go to our [snippets page](https://github.com/BotMill/fb-botmill/wiki/Code-Snippets) for the complete list of Reply/Response type.
 
 
@@ -70,21 +74,52 @@ There are different types of Events that can be use to catch a user input. The m
 
 You can also match it against a Regular Expression.
 
-	addActionFrame(new PostbackPatternEvent(Pattern.compile("(?i:chat)")), new AutoReply() {
-		@Override
-		public FbBotMillResponse createResponse(MessageEnvelope envelope) {
-			return ReplyFactory.addTextMessageOnly("Sure!").build(envelope);
-		}
-	});
-	
-A postback.
+	addActionFrame(new PostbackPatternEvent(Pattern.compile("(?i:chat)")), 
+        new AutoReply() {
+            @Override
+            public FbBotMillResponse createResponse(MessageEnvelope envelope) {
+                return ReplyFactory.addTextMessageOnly("Sure!").build(envelope);
+            }
+        });
 
-	addActionFrame(new PostbackPatternEvent(Pattern.compile("(?i:services)")), new AutoReply() {
+
+<img src="https://dl.dropboxusercontent.com/u/1737239/botmill/start_chat.png" height="585" width="340" />&nbsp;
+
+
+A postback that returns a list.
+
+	addActionFrame(new PostbackPatternEvent(Pattern.compile("(?i:services)")), 
+        new AutoReply() {
 		@Override
 		public FbBotMillResponse createResponse(MessageEnvelope envelope) {
-			return ReplyFactory.addTypingAction(TypingAction.TYPING_ON).build(envelope);
+			return ReplyFactory.addTextMessageOnly("Services it is! Here you go!").build(envelope);
 		}
-	});
+	},new AutoReply() {
+			@Override
+			public FbBotMillResponse createResponse(MessageEnvelope envelope) {
+				return ReplyFactory.addGenericTemplate()
+						.addElement("Systems Development")
+							.setSubtitle("Custom Software Development with the latest cutting edge Technology")
+							.setImage("https://cdn3.iconfinder.com/data/icons/illustricon-tech/512/development.desktop-512.png")
+							.addPostbackButton("Inquire", "inquire_softdev")
+						.endElement()
+						.addElement("Infrastructure")
+						.setSubtitle("AWS Infrastructure Management with Certified Professionals")
+							.setImage("https://cdn3.iconfinder.com/data/icons/illustricon-tech/512/development.gears-512.png")
+							.addPostbackButton("Inquire", "inquire_aws")
+						.endElement()
+						.addElement("Web Hosting")
+						.setSubtitle("Professional Web Hosting/Domain Solutions for your Personal and Business Needs")
+							.setImage("https://cdn3.iconfinder.com/data/icons/illustricon-tech/512/structure.hierarchy-512.png")
+							.addPostbackButton("Inquire", "inquire_webhosting")
+						.endElement()
+						.build(envelope);
+			}
+		});
+
+<img src="https://dl.dropboxusercontent.com/u/1737239/botmill/services_chat.png" height="585" width="340" />&nbsp;
+
+and clicking in inquiry will trigger the below postback event.
 	
 	addActionFrame(new PostbackEvent("inquire_softdev", false), new AutoReply() {
 		@Override
@@ -94,6 +129,7 @@ A postback.
 		}
 	});
 		
+<img src="https://dl.dropboxusercontent.com/u/1737239/botmill/inquire_chat.png" height="585" width="340" />&nbsp;
 
 And even a catch all event.
 
@@ -104,8 +140,11 @@ And even a catch all event.
 			return ReplyFactory.addTextMessageOnly("I didn't get that, you can type in: products, service or bot demo").build(envelope);
 		}
 	});
-		
-Go to our [snippets page](https://github.com/BotMill/fb-botmill/wiki/Code-Snippets) for the complete list of Events.
+
+<img src="https://dl.dropboxusercontent.com/u/1737239/botmill/anyevent_chat.png" height="585" width="340" />&nbsp;
+
+
+For the complete list of our code snippets, you can view them all via our [snippets page](https://github.com/BotMill/fb-botmill/wiki/Code-Snippets). 
 
 For more information on other callbacks, framework features or how to create a different kind of reply, check out the official wiki.
 
