@@ -210,4 +210,13 @@ Library of awesome code snippets to help you create the perfect response of your
 **<h3>Greeting Text</h3>**
 **<h3>Payment Settings</h3>**
 **<h3>Persistent Menu</h3>**
+
 # User Profile Retrieval
+
+    addActionFrame(new MessageEvent("getprofile"), new AutoReply() {
+        @Override
+	public FBotResponse createResponse(MessageEnvelope envelope) {
+	    FacebookUserProfile userProfile = getUserProfile(envelope.getSender().getId());
+	    return ReplyFactory.addTextMessageOnly("Hi " + userProfile.getFirstName()).build(envelope);
+	}
+    });
