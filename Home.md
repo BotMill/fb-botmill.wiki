@@ -156,7 +156,3 @@ For more information on other callbacks, framework features or how to create a d
 
 * [TechnoWebhub Software Development](https://technowebhub.com/fb_thub.html)
 * [Trivia.Bot](https://technowebhub.com/trivia_bot.html)
-
-
-
-<sub>Copyright (c) 2017 Donato Rimenti, Alvin Reyes</sub>
