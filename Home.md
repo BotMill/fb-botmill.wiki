@@ -5,6 +5,9 @@
 * [Receiving Messages](#receiving-messages)
 * [Examples](#example)
 
+**<h3>Environment Setup</h3>**
+First, we need to create the configuration we need in Facebook. Log on to your Facebook account and go to [https://developers.facebook.com/](https://developers.facebook.com/). Search for a link to make a new App.  
+
 **<h3>Sending Messages</h3>**
 The core of our framework plays around using builder patterns. When sending a message, it is important to keep in mind that whenever we receive a response from the user, we need to build a response object for it.
 
@@ -81,7 +84,6 @@ For more information on other callbacks, framework features or how to create a d
 # Contribution
 
 [Contribution Guide](https://github.com/BotMill/fb-botmill/blob/master/CONTRIBUTING.md)
-
 
 # Examples
 
