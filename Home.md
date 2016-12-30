@@ -1,4 +1,4 @@
-# Developing with FB-BotMill 
+# Developing Facebook Bots with FB-BotMill 
 
 * [Environment Setup](#setup)
 * [Sending Messages](#sending-messages)
