@@ -21,7 +21,7 @@ Step 2: Review the Coding Standards [here](#coding-standards)
 **<h4>Coding Standards</h4>**
 
 **<h3>Bot Examples</h3>**
-We would really appreciate it if you can share the bots that you made using our framework, just like the many people who ask us to show case theirs.
+We would really appreciate it if you can share the bots that you made using our framework, just like the many people who ask us to showcase theirs.
 
 * [TechnoWebhub](https://www.facebook.com/twebhub/?fref=ts)
 * [SpotPrints](https://www.facebook.com/spotprints00/?ref=settings)
