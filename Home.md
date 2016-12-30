@@ -1,9 +1,9 @@
 # Developing with FB-BotMill 
 
-Table of Contents
-
+* [Environment Setup](#setup)
 * [Sending Messages](#sending-messages)
 * [Receiving Messages](#receiving-messages)
+* [Examples](#example)
 
 **<h3>Sending Messages</h3>**
 The core of our framework plays around using builder patterns. When sending a message, it is important to keep in mind that whenever we receive a response from the user, we need to build a response object for it.
