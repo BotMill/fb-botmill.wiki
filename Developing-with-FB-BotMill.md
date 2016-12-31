@@ -23,14 +23,14 @@ Table of Contents
 First, we need to create the configuration we need in Facebook. You need to follow the steps specified at [facebook messenger platform quick guide](https://developers.facebook.com/docs/messenger-platform/guides/quick-start) to create the necessary configuration.
 
 **Nutshell - how does it work?**
-Whenever a user tries to communicate with your bot, Facebook will send a POST request to your callback url with all the necessary details of the user input (this includes, sender id, type of text, payload, attachments etc). To respond to it, facebook exposed a different set of endpoint APIs that developers can call to create response payload that in turn renders into the facebook chat window. 
+Whenever a user tries to communicate with your bot, Facebook will send a POST request to your callback url with all the necessary details of the user input (this includes, sender id, type of text, payload, attachments etc). To respond to it, facebook exposed a different set of endpoint APIs that developers can call to create response payload that in turn renders into the users facebook chat window. 
 
-So when user types in "Hi" with your bot, facebook calls the callback URL with this message. The callback url (our app) use this information to create a response via facebook graph api.  
+So when user enter "Hi" with your bot, facebook calls the callback URL with this message. The callback url (our app) use this information to create a response via facebook graph api.  
 
 To understand more about this process, you can review the product overview [here](https://developers.facebook.com/docs/messenger-platform/product-overview). 
 
 **What happens when a request is sent to the callback URL and how do we create the response?**
-Every input and output is an API call and this is where FB-BotMill comes in. The framework allow developers to catch those messages, convert them to events and create the custom response using its collection of object factories. The framework only needs the page access token and the webhook verification code in order for it to catch the response. 
+Every input and output is an API call and this is where FB-BotMill comes in. The framework allow developers to catch those messages, convert them to events and create the custom response using its collection of object response factories (buttons, list, sliders, text, attachments etc). The framework only needs the page access token and the webhook verification code in order for it to catch the response. 
 
 Let's dive in how we can do a simple response from a callback url post from facebook.
 
