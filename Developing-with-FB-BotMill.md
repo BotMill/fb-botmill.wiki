@@ -1,4 +1,18 @@
+Welcome! We're glad that you chose to try out our framework that we passionately built. We will try to update our source and documentations as much as we can. It is extremely recommended that you go through Facebook Platform overview to get an understanding on how does facebook manage inputs and output. It'll make much more sense to understand our framework when you get how facebook manages responses from chat user input.  
+
+Pre-requisites:
+* Our framework is entirely written in Java. We're assuming that you know and understand Java Programming Language and a bit of a background on the basic J2EE components.  
+* Any IDE will do as long as you're comfortable with it.
+* Any build tool will do as long as you can create a Java Web Application with it. We do recommend Maven (or Gradle) so that you can just plug it in as dependency on your project.
+* Any hosting services will do but keep in mind that Facebook mandates all callback urls to be accessible via SSL (HTTPS). Digital Ocean or Heroku has free starter packages that automatically gives your a domain that is accessible as such.
+
+Further reading:  It is important that you understand the mechanism behind, please feel free to check more details about facebook messenger platform.  
 * [Facebook Messenger Platform Overview](https://developers.facebook.com/docs/messenger-platform/product-overview)
+* [Quick Started Guide](https://developers.facebook.com/docs/messenger-platform/guides/quick-start)
+
+**<h3>Let's Begin!</h3>**
+
+Table of Contents  
 * [Environment Setup](#environment-setup)
 * [Your first Java ChatBot App](#your-first-java-chatbot-app)
 * [Sending Messages](#sending-messages)
