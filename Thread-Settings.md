@@ -6,4 +6,6 @@ FB-BotMill offers a way to configure Facebook Thread Settings. In order to do th
 - `setPersistentMenu(List<Button>)`: sets a persistent menu which is always available to the user. The menu can contain at most 5 buttons. The argument is a list of buttons to be added to the menu. It's recommended (but not compulsory) to use the `ButtonBuilder` class to build the buttons.
 - `deletePersistentMenu`: removes the current persistent menu.
 
+Checkout the code [snippet section](https://github.com/BotMill/fb-botmill/wiki/Code-Snippets#thread-settings) on how to code this
+
 If you want to know more about Thread Settings, you can read the [official Facebook documentation](https://developers.facebook.com/docs/messenger-platform/thread-settings/).
