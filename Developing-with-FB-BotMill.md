@@ -10,9 +10,9 @@ First, we need to create the configuration we need in Facebook. Log on to your F
 
 When we are creating an Application, we need register 2 products. A Messenger and a WebHook.
 
-**Step 1: Create the App**
-**Step 2: Create the Page for the App**
-**Step 3: Create the Webhook**
+**Step 1: Create the App**  
+**Step 2: Create the Page for the App**  
+**Step 3: Create the Webhook**  
 
 In a Nutshell, Whenever a user tries to communicate with your bot, Facebook will send a POST request to your callback url with all the necessary details of the user input (this includes, sender id, type of text, payload, attachments etc).To understand more about this process, you can review the product overview [here](https://developers.facebook.com/docs/messenger-platform/product-overview). 
 
