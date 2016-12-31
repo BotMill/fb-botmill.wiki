@@ -51,23 +51,22 @@ This will be the application that will handle all the callback post sent by face
 
 2) Create your first behaviour class, create a class named: MyFirstFbotMillAppBehaviour and extend AbstractBehaviour. Extending this abstract class will required your concrete class to implement a single method called defineBehaviour().
    
-   public class ThubBotDefinition extends AbstractFbBot {	
-       public void defineBehavior() {
-       }
-   }
+    public class ThubBotDefinition extends AbstractFbBot {	
+        public void defineBehavior() {
+        }
+    }
 
 This is where we will put all our Event and Response Handlers of our Bot App.  
 
 3) Create your first Event handler and Reply. Paste the code below: 
  
-   public class ThubBotDefinition extends AbstractFbBot {	
-       public void defineBehavior() {
-     	// Setting my tokens from Facebook (page token and validation token for webhook).
-        FbBotMillContext.java.getInstance().setup("myFacebookPageToken", "myFacebookWebhookValidationToken");
-
-     	// Defining a bot which will reply with "Hello World!" as soon as I write "Hi"
-	addActionFrame(new MessageEvent("Hi"),new MessageAutoReply("Hello World!"));
-      }
+    public class ThubBotDefinition extends AbstractFbBot {	
+        public void defineBehavior() {
+            // Setting my tokens from Facebook (page token and validation token for webhook).
+            FbBotMillContext.java.getInstance().setup("myFacebookPageToken", "myFacebookWebhookValidationToken");
+            // Defining a bot which will reply with "Hello World!" as soon as I write "Hi"
+            addActionFrame(new MessageEvent("Hi"),new MessageAutoReply("Hello World!"));
+        }
     }
 
 4) Replace the myFacebookPageToken with your page token and myFacebookWebhookValidationToken with your choice of verification Token.
@@ -79,7 +78,7 @@ In order to complete the process of creating a WebHook, we need to deploy our ap
 **TIP**  
 The fastest way to do this is to just deploy it via Heroku. Heroku is an infrastructure as a service company that simplifies the creation of JVM Container instance. Not only it provides an easy way to deploy your app, it also automatically uses SSL on it's free personal application domain.  
 
-[Heroku](https://dashboard.heroku.com/)
+[![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy)
 
 Once your application is deployed, check the URL and append the servlet url. Try accessing it via your browser. It should return a 403 error. **Note that having a 403 error doesn't mean there's something wrong, the application is just not accepting our request since it's expecting a POST request**  
 
