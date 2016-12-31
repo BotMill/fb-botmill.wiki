@@ -6,43 +6,88 @@
 * [Examples](#examples)
 
 **<h3>Environment Setup</h3>**
-First, we need to create the configuration we need in Facebook. Log on to your Facebook account and go to [https://developers.facebook.com/](https://developers.facebook.com/). Search for a link to make a new App. 
+First, we need to create the configuration we need in Facebook. You need to follow the steps specified at [facebook messenger platform quick guide](https://developers.facebook.com/docs/messenger-platform/guides/quick-start) to create the necessary configuration.
 
-When we are creating an Application, we need register 2 products. A Messenger and a WebHook.
+**Nutshell**
+In a Nutshell, Whenever a user tries to communicate with your bot, Facebook will send a POST request to your callback url with all the necessary details of the user input (this includes, sender id, type of text, payload, attachments etc). To response to it, facebook also exposed a different set of endpoint APIs that we can use to create the response to the user. To understand more about this process, you can review the product overview [here](https://developers.facebook.com/docs/messenger-platform/product-overview). 
 
-**Step 1: Create the App**  
-**Step 2: Create the Page for the App**  
-**Step 3: Create the Webhook**  
+**What happens when a request is sent to the callback URL and how do we create the response?**
+This is where FB-BotMill comes in, the framework will allow developers to catch those events and create the custom response needed. The framework only needs the page access token and the webhook verification code in order for it to catch the response. 
 
-In a Nutshell, Whenever a user tries to communicate with your bot, Facebook will send a POST request to your callback url with all the necessary details of the user input (this includes, sender id, type of text, payload, attachments etc).To understand more about this process, you can review the product overview [here](https://developers.facebook.com/docs/messenger-platform/product-overview). 
-
-**What happens when a request is sent to the callback URL**
-This is where FB-BotMill comes in, the framework will allow developers to catch those events and create the custom response needed. The framework only needs the page access token and the webhook verification code in order for it to catch the response.
-
-We won't be finalizing the details yet since we still need to create our application that will handle the POST request from facebook via Callback URL).
+Let's dive in how we can do a simple response from a callback url post from facebook.
 
 **<h3>Your first Facebook ChatBot App</h3>**
-1) Create a Java Web Application and name it MyFirstBotApp. This will be the application that will handle all the callback post sent by facebook whenever user enters a text. In our Java Web application, specify the framework servlet and the bot-definition-class. The bot-definition-class will be our behaviour class which we will create on the next step.
+1) Create a Java Web Application and name it MyFirstBotApp and import the fb-botmill library. PLease take note of the latest stable version.
 
-2) Create your first behaviour class, create a class named: MyFirstFbotMillAppBehaviour and extend AbstractBehaviour. Extending this abstract class will required your concrete class to implement a single method called defineBehaviour(). This is where we will put all our Event and Response Handlers of our Bot App.  
+    <dependency>
+      <groupId>co.aurasphere.botmill</groupId>
+      <artifactId>fb-botmill</artifactId>
+      <version>1.x.x</version>
+    </dependency>
 
-3) Create your first Event handler and Reply. Paste the code below:  
+This will be the application that will handle all the callback post sent by facebook whenever user enters a text. In our Java Web application, specify the framework servlet and the bot-definition-class. The bot-definition-class will be our behaviour class which we will create on the next step.
 
-    public void defineBehavior() {
+    <web-app xmlns="http://java.sun.com/xml/ns/javaee" version="2.5">
+        <display-name>thubbot</display-name>
+        <servlet>
+            <servlet-name>myfirstbotservlet</servlet-name>
+            <servlet-class>co.aurasphere.botmill.fb.FbBotMillServlet</servlet-class>
+            <init-param>
+                <param-name>bot-definition-class</param-name>
+                <param-value>my.package.MyFirstFbotMillAppBehaviour</param-value>
+            </init-param>
+            <load-on-startup>0</load-on-startup>
+        </servlet>
+        <servlet-mapping>
+            <servlet-name>myfirstbotservlet</servlet-name>
+            <url-pattern>/myfirstbotservlet</url-pattern>
+        </servlet-mapping>
+    </web-app>
+
+**Things to note**  
+* Specify the FbBotMillServlet  
+* Double check your bot-definition-class value  
+* Take note of your servlet mapping (/myfirstbotservlet)  
+
+2) Create your first behaviour class, create a class named: MyFirstFbotMillAppBehaviour and extend AbstractBehaviour. Extending this abstract class will required your concrete class to implement a single method called defineBehaviour().
+   
+   public class ThubBotDefinition extends AbstractFbBot {	
+       public void defineBehavior() {
+       }
+   }
+
+This is where we will put all our Event and Response Handlers of our Bot App.  
+
+3) Create your first Event handler and Reply. Paste the code below: 
+ 
+   public class ThubBotDefinition extends AbstractFbBot {	
+       public void defineBehavior() {
      	// Setting my tokens from Facebook (page token and validation token for webhook).
         FbBotMillContext.java.getInstance().setup("myFacebookPageToken", "myFacebookWebhookValidationToken");
 
      	// Defining a bot which will reply with "Hello World!" as soon as I write "Hi"
 	addActionFrame(new MessageEvent("Hi"),new MessageAutoReply("Hello World!"));
       }
+    }
 
-4) Replace the myFacebookPageToken with your API Token and myFacebookWebhookValidationToken with the Verification Token.  
+4) Replace the myFacebookPageToken with your page token and myFacebookWebhookValidationToken with your choice of verification Token.
 
-5) Deploy your app. The fastest way to do this is to just deploy it via Heroku. Heroku is an infrastructure service that you can use to launch different JVM Container (or Dynos) to run your JavaEE compliant service. Not only it provides an easy way to deploy your app, it also automatically uses SSL on it's free personal application domain.  
+5) Deploy your app.  
 
-6) Go back to your Facebook App Page and past the CallBack URL.  
+In order to complete the process of creating a WebHook, we need to deploy our application. The Servlet url will be the callback url we will specify on the webhook. **All Callback URLs should be accessible via HTTPS only**. Facebook has mandated this for obvious security reasons.
+
+**TIP**  
+The fastest way to do this is to just deploy it via Heroku. Heroku is an infrastructure as a service company that simplifies the creation of JVM Container instance. Not only it provides an easy way to deploy your app, it also automatically uses SSL on it's free personal application domain.  
+
+[Heroku](https://dashboard.heroku.com/)
+
+Once your application is deployed, check the URL and append the servlet url. Try accessing it via your browser. It should return a 403 error. **Note that having a 403 error doesn't mean there's something wrong, the application is just not accepting our request since it's expecting a POST request**  
+
+6) Go back to your Facebook App Page and paste the CallBack URL. Put the verification number you used on the app to the Verify Token field.
  
-7) Subscribe your Webhook to your Facebook Page and you're done. Test it out!
+7) Subscribe your Webhook to your Facebook Page and Test it out!  
+
+Now that you've manage to get your first bot application running, let's dive into other ways of sending and receiving a message.
 
 **<h3>Sending Messages</h3>**
 Now that you're all set up, let's play around with your bot! The core of our framework plays around using builder patterns. When sending a message, it is important to keep in mind that whenever we receive a response from the user, we need to build a response object for it.
