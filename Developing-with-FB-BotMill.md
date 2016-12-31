@@ -1,3 +1,4 @@
+* [Facebook Messenger Platform Overview](https://developers.facebook.com/docs/messenger-platform/product-overview)
 * [Environment Setup](#environment-setup)
 * [Your first Java ChatBot App](#your-first-java-chatbot-app)
 * [Sending Messages](#sending-messages)
@@ -7,12 +8,21 @@
 **<h3>Environment Setup</h3>**
 First, we need to create the configuration we need in Facebook. Log on to your Facebook account and go to [https://developers.facebook.com/](https://developers.facebook.com/). Search for a link to make a new App. 
 
-We will come back to this page after creating our callback handler app.
+When we are creating an Application, we need register 2 products. A Messenger and a WebHook.
 
-Then we create our own Facebook page (this is the Facebook page where you want to install the Chatbot).  
+**Step 1: Create the App**
+**Step 2: Create the Page for the App**
+**Step 3: Create the Webhook**
+
+In a Nutshell, Whenever a user tries to communicate with your bot, Facebook will send a POST request to your callback url with all the necessary details of the user input (this includes, sender id, type of text, payload, attachments etc).To understand more about this process, you can review the product overview [here](https://developers.facebook.com/docs/messenger-platform/product-overview). 
+
+**What happens when a request is sent to the callback URL**
+This is where FB-BotMill comes in, the framework will allow developers to catch those events and create the custom response needed. The framework only needs the page access token and the webhook verification code in order for it to catch the response.
+
+We won't be finalizing the details yet since we still need to create our application that will handle the POST request from facebook via Callback URL).
 
 **<h3>Your first Facebook ChatBot App</h3>**
-1) Create a Java Web Application and name it MyFirstBotApp. This will be the application that will handle all the callback post sent by facebook whenever user enters a text.  
+1) Create a Java Web Application and name it MyFirstBotApp. This will be the application that will handle all the callback post sent by facebook whenever user enters a text. In our Java Web application, specify the framework servlet and the bot-definition-class. The bot-definition-class will be our behaviour class which we will create on the next step.
 
 2) Create your first behaviour class, create a class named: MyFirstFbotMillAppBehaviour and extend AbstractBehaviour. Extending this abstract class will required your concrete class to implement a single method called defineBehaviour(). This is where we will put all our Event and Response Handlers of our Bot App.  
 
