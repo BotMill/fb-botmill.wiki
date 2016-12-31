@@ -257,10 +257,25 @@ Buttons can be added to different templates. The framework has a class that repr
 		
 # Content Type
 **<h3>Text Message</h3>**
+
+    ReplyFactory.addTextMessageOnly("textmessage").build(envelope);    
+
 **<h3>Audio Attachment</h3>**
+
+    ReplyFactory.addAudioAttachment("audiourl").build(envelope);
+
 **<h3>File Attachment</h3>**
+
+    ReplyFactory.addFileAttachment("fileurl").build(envelope);
+
+
 **<h3>Image Attachment</h3>**
+
+    ReplyFactory.addImageAttachment("imageurl").build(envelope);
+
 **<h3>Video Attachment</h3>**
+
+    ReplyFactory.addVideoAttachment("videourl").build(envelope);
 
 # Web View
 # Thread Settings
