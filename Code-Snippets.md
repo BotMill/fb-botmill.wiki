@@ -189,13 +189,40 @@ Library of awesome code snippets to help you create the perfect response of your
 
 # Buttons
 
+Buttons can be added to different templates. The framework has a class that represents a factory of different kinds of buttons that's available on the facebook messenger platform.  
+
+    ReplyFactory.addButtonTemplate("This is a URL button")
+                .addButton(ButtonFactory.createUrlButton("I'm a URL button", "http://www.technowebhub.com"))
+                .addButton(ButtonFactory.createPostbackButton("Next up : PostBack", "botpostb_demo"))
+                .build(envelope);
+
 **<h3>URL Button</h3>**
+
+    ButtonFactory.createUrlButton("I'm a URL button", "http://www.technowebhub.com")
+
 **<h3>Postback Button</h3>**
+
+    ButtonFactory.createPostbackButton("Next up : Url Button", "boturl_demo")
+
 **<h3>Call Button</h3>**
+
+    .addPhoneNumberButton("phone number button", "+393541247844")
+
 **<h3>Share Button</h3>**
+
+    .addShareButton()
+
 **<h3>Buy Button</h3>**
+
+    ButtonFactory.createBuyButton(ButtonType type, String payload, PaymentSummary paymentSummary);
+
 **<h3>Log In Button</h3>**
+
+    ButtonFactory.createLoginButton(String url);
+
 **<h3>Log Out Button</h3>**
+
+    ButtonFactory.createLogoutButton();
 
 # Quick Reply
 **<h3>Replies</h3>**
