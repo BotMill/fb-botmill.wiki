@@ -26,3 +26,5 @@ Trivia Bot is a bot that just randomly spits our trivia.
 <img src="https://dl.dropboxusercontent.com/u/1737239/botmill/trivia_quiz.PNG" height="345" width="210" />&nbsp;
 </div>
 </div>
+
+Try Trivia.Bot [NOW](https://technowebhub.com/trivia_bot.html)
