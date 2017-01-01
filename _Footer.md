@@ -1,1 +1,1 @@
- FB-BotMill - Copyright (c) 2016 Donato Rimenti, Alvin Reyes
+ FB-BotMill - Copyright (c) 2016 BotMill.io
