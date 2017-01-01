@@ -14,3 +14,5 @@ THUB is a Software Development Company that needs a BOT to help their potential 
 Try THUB [NOW](http://technowebhub.com/fb_thub.html)
 
 **<h3>Trivia.Bot</h3>**
+
+Trivia Bot is a bot that just randomly spits our trivia. 
