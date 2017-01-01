@@ -16,3 +16,13 @@ Try THUB [NOW](http://technowebhub.com/fb_thub.html)
 **<h3>Trivia.Bot</h3>**
 
 Trivia Bot is a bot that just randomly spits our trivia. 
+
+<div>
+<div style="text-align:centered; width:100%;padding:5px; border:1px solid gray;">
+<img src="https://dl.dropboxusercontent.com/u/1737239/botmill/trivia_bot_home.PNG" height="345" width="210" />&nbsp;
+<img src="https://dl.dropboxusercontent.com/u/1737239/botmill/trivia_home_hi.PNG" height="345" width="210" />&nbsp;
+<img src="https://dl.dropboxusercontent.com/u/1737239/botmill/trivia_home_random.PNG" height="345" width="210" />&nbsp;
+<img src="https://dl.dropboxusercontent.com/u/1737239/botmill/trivia_medium.PNG" height="345" width="210" />&nbsp;
+<img src="https://dl.dropboxusercontent.com/u/1737239/botmill/trivia_quiz.PNG" height="345" width="210" />&nbsp;
+</div>
+</div>
