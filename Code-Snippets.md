@@ -60,34 +60,35 @@ Library of awesome code snippets to help you create the perfect response of your
 		@Override
 		public FbBotMillResponse createResponse(MessageEnvelope envelope) {
 			return ReplyFactory.addListTemplate()
-					.addElement(new ListTemplateElement("Classic T-Shirt Collection").setSubtitle("See all our colors")
-								.addButton(ButtonFactory.createUrlButton("View",
-										"https://peterssendreceiveapp.ngrok.io/collection"))
-								.setImageUrl("https://peterssendreceiveapp.ngrok.io/img/collection.png")
+						.addElement("Classic T-Shirt Collection").setSubtitle("See all our colors")
+										.addButton(ButtonFactory.createUrlButton("View",
+												"https://peterssendreceiveapp.ngrok.io/collection"))
+										.setImageUrl("https://peterssendreceiveapp.ngrok.io/img/collection.png")
+										.setDefaultAction(ButtonFactory.createDefaultActionButton(
+												"https://peterssendreceiveapp.ngrok.io/shop_collection"))
+												.endElement()
+						.addElement("Classic White T-Shirt")
+								.setSubtitle("100% Cotton, 200% Comfortable")
+								.addButton(ButtonFactory.createUrlButton("Shop Now",
+										"https://peterssendreceiveapp.ngrok.io/shop?item=100"))
+								.setImageUrl("https://peterssendreceiveapp.ngrok.io/img/white-t-shirt.png")
 								.setDefaultAction(ButtonFactory.createDefaultActionButton(
-										"https://peterssendreceiveapp.ngrok.io/shop_collection")))
-					.addElement(new ListTemplateElement("Classic White T-Shirt")
-							.setSubtitle("100% Cotton, 200% Comfortable")
-							.addButton(ButtonFactory.createUrlButton("Shop Now",
-									"https://peterssendreceiveapp.ngrok.io/shop?item=100"))
-							.setImageUrl("https://peterssendreceiveapp.ngrok.io/img/white-t-shirt.png")
-							.setDefaultAction(ButtonFactory.createDefaultActionButton(
-									"https://peterssendreceiveapp.ngrok.io/view?item=100")))
-					.addElement(new ListTemplateElement("Classic Blue T-Shirt")
-							.setSubtitle("100% Cotton, 200% Comfortable")
-							.addButton(ButtonFactory.createUrlButton("Shop Now",
-									"https://peterssendreceiveapp.ngrok.io/shop?item=101"))
-							.setImageUrl("https://peterssendreceiveapp.ngrok.io/img/blue-t-shirt.png")
-							.setDefaultAction(ButtonFactory.createDefaultActionButton(
-									"https://peterssendreceiveapp.ngrok.io/view?item=101")))
-					.addElement(new ListTemplateElement("Classic Black T-Shirt")
-							.setSubtitle("100% Cotton, 200% Comfortable")
-							.addButton(ButtonFactory.createUrlButton("Shop Now",
-									"https://peterssendreceiveapp.ngrok.io/shop?item=102"))
-							.setImageUrl("https://peterssendreceiveapp.ngrok.io/img/black-t-shirt.png")
-							.setDefaultAction(ButtonFactory.createDefaultActionButton(
-									"https://peterssendreceiveapp.ngrok.io/view?item=102")))
-					.addButton(ButtonFactory.createPostbackButton("View more", "view")).build(envelope);
+										"https://peterssendreceiveapp.ngrok.io/view?item=100")).endElement()
+						.addElement("Classic Blue T-Shirt")
+								.setSubtitle("100% Cotton, 200% Comfortable")
+								.addButton(ButtonFactory.createUrlButton("Shop Now",
+										"https://peterssendreceiveapp.ngrok.io/shop?item=101"))
+								.setImageUrl("https://peterssendreceiveapp.ngrok.io/img/blue-t-shirt.png")
+								.setDefaultAction(ButtonFactory.createDefaultActionButton(
+										"https://peterssendreceiveapp.ngrok.io/view?item=101")).endElement()
+						.addElement("Classic Black T-Shirt")
+								.setSubtitle("100% Cotton, 200% Comfortable")
+								.addButton(ButtonFactory.createUrlButton("Shop Now",
+										"https://peterssendreceiveapp.ngrok.io/shop?item=102"))
+								.setImageUrl("https://peterssendreceiveapp.ngrok.io/img/black-t-shirt.png")
+								.setDefaultAction(ButtonFactory.createDefaultActionButton(
+										"https://peterssendreceiveapp.ngrok.io/view?item=102")).endElement()
+						.addButton(ButtonFactory.createPostbackButton("View more", "view")).build(envelope);
 		}
 	});
 		
