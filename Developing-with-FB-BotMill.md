@@ -189,7 +189,7 @@ A postback that returns a list.
 
 <img src="https://dl.dropboxusercontent.com/u/1737239/botmill/services_chat.png" height="585" width="340" />&nbsp;
 
-and clicking in inquiry will trigger the below postback event.
+a postback handler response ("inquire_softdev" > payload).
 	
 	addActionFrame(new PostbackEvent("inquire_softdev", false), new AutoReply() {
 		@Override
@@ -212,7 +212,6 @@ And even a catch all event.
 	});
 
 <img src="https://dl.dropboxusercontent.com/u/1737239/botmill/anyevent_chat.png" height="585" width="340" />&nbsp;
-
 
 For the complete list of our code snippets, you can view them all via our [snippets page](https://github.com/BotMill/fb-botmill/wiki/Code-Snippets). 
 
