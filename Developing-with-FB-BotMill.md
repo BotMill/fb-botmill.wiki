@@ -215,6 +215,50 @@ And even a catch all event.
 
 <img src="https://dl.dropboxusercontent.com/u/1737239/botmill/anyevent_chat.png" height="585" width="340" />&nbsp;
 
+#ActionFrame, Event and Reply
+**<h3>Action Frame</h3>**
+The FB-BotMill framework architecture is based on ActionFrames. An ActionFrame is a made up by an Event (Facebook's Messenger Platform callbacks) and and an AutoReply (developer-defined replies to that event).
+
+Basically, an Event tells when the FaceBot should reply, an AutoReply tells how the FB-BotMill should reply and the ActionFrame wraps all this together, adding the possibility of implementing extra logic before and after the reply is sent.
+
+**<h3>Event</h3>**
+
+An Event defines wheter the FB-BotMill should reply to an incoming callback or not. Each Event implements the `FBBotMillEvent` interface. This interface is defined as follow:
+
+    public interface FBBotMillEvent {
+
+	/**
+	 * A method which evaluates whether the event is verified or not.
+	 * 
+	 * @param envelope
+	 *            the callback message.
+	 * @return true if the event is verified, false otherwise.
+	 */
+	public boolean verifyEventCondition(MessageEnvelope envelope);
+
+    }
+
+The `verifyEventCondition` method takes as an input the incoming callback from Facebook Messenger Platform and returns a boolean that indicates wheter the callback should be handled or not.
+
+If you want to know more about callbacks, you can read the [official Facebook documentation](https://developers.facebook.com/docs/messenger-platform/webhook-reference).  
+
+**<h3>AutoReply</h3>**
+
+An AutoReply incapsulates the logic which creates a reply from a FB-BotMill to a user. Each AutoReply extends the abstract class `AutoReply`. This class contains an abstract method `createResponse` which you will override. The method is defined as follows:
+
+    /**
+	 * Method which defines the response to send back as a response to the
+	 * current message.
+	 * 
+	 * @param envelope
+	 *            the current message.
+	 * @return a {@link FBBotMillResponse} which contains the response to the
+	 *         current message.
+	 */
+	public abstract FBBotMillResponse createResponse(MessageEnvelope envelope);
+
+It takes as argument the incoming callback and returns a `FBBotMillResponse` object which represents the response that the FBBotMill will return back to the user. It's recommended to use the `ReplyFactory` facility to produce the response to return, since it's designed to make easier to build a valid and well-formed response and also adds supports for testing. However, this is not compulsory since FBBotMill gives the possibility to create your own response object with the provided model classes.
+
 For the complete list of our code snippets, you can view them all via our [snippets page](https://github.com/BotMill/fb-botmill/wiki/Code-Snippets). 
 
 For more information on other callbacks, framework features or how to create a different kind of reply, check out the official wiki.
